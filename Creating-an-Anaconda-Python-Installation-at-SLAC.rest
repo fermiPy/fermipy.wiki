@@ -1,4 +1,4 @@
-These instructions describe how to create your own anaconda python installation at SLAC to run fermipy and the Fermi STs.  These instructions assume you are running a bash shell.  If your default shell is c-shell you should launch a bash-shell before running the following commands.
+These instructions describe how to create your own anaconda python installation at SLAC to run fermipy and the Fermi STs.  These instructions assume you are running a bash shell.  If your default shell is c-shell you should launch a bash shell before running the following commands.
 
 Installing Anaconda and Setting up the STs
 ------------------------------------------
@@ -18,9 +18,8 @@ Now run the following commands to install anaconda and fermipy.  This will take 
 
    $ export CONDABASE=<path to install directory>
    $ bash condainstall.sh $CONDABASE
-   $ conda install fermipy
 
-Once anaconda is installed you can setup your environment by running the slacsetup function in ``slacsetup.sh``.
+Once anaconda is installed you will initialize your python and ST environment by running the slacsetup function in ``slacsetup.sh``.  This function will set the appropriate environment variables needed to run the STs and python.
 
 .. code-block:: bash
 
@@ -29,12 +28,6 @@ Once anaconda is installed you can setup your environment by running the slacset
 
 For convenience you can also copy this function into your ``.bashrc`` file so that it will automatically be available when you launch a new shell session.  By default the function will setup your environment to point to a recent version of the STs and the installation of python in CONDABASE.  The slacsetup function takes two optional arguments which can be used to override the ST version or python installation path.
 
-You can upgrade fermipy to the newest version with the ``conda update`` command:
-
-.. code-block:: bash
-
-   $ conda update fermipy
-
 .. code-block:: bash
 
    # Use ST 10-00-05
@@ -42,10 +35,38 @@ You can upgrade fermipy to the newest version with the ``conda update`` command:
    # Use ST 11-01-01 and python distribution located at <PATH>
    $ slacsetup 11-01-01 <PATH>
 
+The installation script only installs packages that are required by fermipy and the STs.  Once you've initialized your shell environment you are free to install additional python packages with the conda package manager tool with ``conda install <package name>``.  Packages that are not available on conda can also be installed with pip.
+
+conda can also be used to upgrade packages.  For instance you can upgrade fermipy to the newest version with the ``conda update`` command:
+
+.. code-block:: bash
+
+   $ conda update fermipy
+
 Using Anaconda Environments
 ---------------------------
 
-The conda package manager tool has a system for creating installation environments.  This can be useful for creating parallel installations that contains different versions of python or specific python packages.  By default conda creates a single *root* environment.  
+The conda package manager tool has a system for creating installation environments that contain different versions of python or specific python packages.  By default your anaconda installation will come with a single *root* environment.  To create a new environment which is a clone of the root environment run the ``conda create`` command followed by the name you want to assign to the environment:
+
+.. code-block:: bash
+
+   $ conda create -n my-env --clone=root
+
+To activate this environment use:
+
+.. code-block:: bash
+
+   $ source activate my-env
+
+Once you've activated an environment any conda installation commands that you run will only apply to that environment.  This allows for instance to install a development version of a package in an environment without changing the installation of that package in the root environment.
+
+To switch back to the root environment use the ``source deactivate`` command:
+
+.. code-block:: bash
+
+   $ source deactivate my-env
+
+More information about using environments is available in the conda `documentation <https://conda.io/docs/using/envs.html>`_.
 
 
    
