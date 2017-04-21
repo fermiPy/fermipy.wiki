@@ -1,0 +1,51 @@
+These instructions describe how to create your own anaconda python installation at SLAC to run fermipy and the Fermi STs.  These instructions assume you are running a bash shell.  If your default shell is c-shell you should launch a bash-shell before running the following commands.
+
+Installing Anaconda and Setting up the STs
+------------------------------------------
+
+First grab the installation and setup scripts from the fermipy github repository:
+
+.. code-block:: bash
+
+   $ curl -OL https://raw.githubusercontent.com/fermiPy/fermipy/master/condainstall.sh
+   $ curl -OL https://raw.githubusercontent.com/fermiPy/fermipy/master/slacsetup.sh 
+
+Now choose a path where you would like to install the anaconda distribution.  You should make sure that this location has at least 2-4 GB available.  In this example we will assign this location to the CONDABASE environment variable which is used by the setup script to find the location of your python installation.  To avoid needing to enter this every time you log in it's recommended to put this into your ``.bashrc`` file.
+
+Now run the following commands to install anaconda and fermipy.  This will take about 5-10 minutes.
+
+.. code-block:: bash
+
+   $ export CONDABASE=<path to install directory>
+   $ bash condainstall.sh $CONDABASE
+   $ conda install fermipy
+
+Once anaconda is installed you can setup your environment by running the slacsetup function in ``slacsetup.sh``.
+
+.. code-block:: bash
+
+   $ source slacsetup.sh
+   $ slacsetup
+
+For convenience you can also copy this function into your ``.bashrc`` file so that it will automatically be available when you launch a new shell session.  By default the function will setup your environment to point to a recent version of the STs and the installation of python in CONDABASE.  The slacsetup function takes two optional arguments which can be used to override the ST version or python installation path.
+
+You can upgrade fermipy to the newest version with the ``conda update`` command:
+
+.. code-block:: bash
+
+   $ conda update fermipy
+
+.. code-block:: bash
+
+   # Use ST 10-00-05
+   $ slacsetup 10-00-05
+   # Use ST 11-01-01 and python distribution located at <PATH>
+   $ slacsetup 11-01-01 <PATH>
+
+Using Anaconda Environments
+---------------------------
+
+The conda package manager tool has a system for creating installation environments.  This can be useful for creating parallel installations that contains different versions of python or specific python packages.  By default conda creates a single *root* environment.  
+
+
+   
