@@ -71,23 +71,34 @@ More information about using environments is available in the conda `documentati
 Running a Remote Notebook Server
 --------------------------------
 
-First ssh into one of the SLAC machines (e.g. rhel6-64.slac.stanford.edu).  If you are using one of the pool hostnames (rhel6-64, ki-ls) make note of the hostname of the machine that appears when you log in.  Now run the appropriate commands to setup you ST and python environment, e.g. 
+First ssh into one of the SLAC machines (e.g. rhel6-64.slac.stanford.edu).  If you are using one of the pool names to connect to SLAC (rhel6-64, ki-ls) make note of the actual hostname of the machine that appears when you log in (e.g. rhel6-64c.slac.stanford.edu).  Now setup your ST and python environment, e.g. 
 
 .. code-block:: bash
 
     $ slacsetup
 
-Navigate to the directory where you plan to perform your analysis and launch the jupyter notebook server with:
+Navigate to the directory where you plan to perform your analysis and launch the jupyter notebook server:
 
 .. code-block:: bash
 
     $ jupyter notebook --port=8888 --no-browser
+
+After starting the notebook server you will see the message:
+
+.. code-block:: bash
+
+    Copy/paste this URL into your browser when you connect for the first time,
+    to login with a token:
+
+followed by a URL containing a unique token.  Save this URL to your clipboard.
 
 On your local machine setup an ssh tunnel connecting port 8888 on your local machine to the same port of the SLAC machine where you started the notebook server:
 
 .. code-block:: bash
 
     $ ssh -N -L localhost:8888:localhost:8888 user@remote_host
+
+Now connect to the remote server by pasting the URL that you saved earlier into your browser.
 
 When you are finished be sure to close your ssh tunnel.  Note that closing the SSH tunnel will not close the notebook server and you are free to leave the notebook server running and reconnect to it at a later point.  To launch a notebook server and detach it from the current shell (so that it doesn't close when you log out) run the ``disown`` command immediately after starting the notebook server:
 
