@@ -10,7 +10,7 @@ First grab the installation and setup scripts from the fermipy github repository
    $ curl -OL https://raw.githubusercontent.com/fermiPy/fermipy/master/condainstall.sh
    $ curl -OL https://raw.githubusercontent.com/fermiPy/fermipy/master/slacsetup.sh 
 
-Now choose a path where you would like to install the anaconda distribution.  You should make sure that this location has at least 2-4 GB available.  In this example we will assign this location to the CONDABASE environment variable which is used by the setup script to find the location of your python installation.  To avoid needing to enter this every time you log in it's recommended to put this into your ``.bashrc`` file.
+Now choose an installation path.  This should be a new directory (e.g. $HOME/anaconda) that has at least 2-4 GB available.  We will assign this location to the CONDABASE environment variable which is used by the setup script to find the location of your python installation.  To avoid setting this every time you log in it's recommended to set CONDABASE into your ``.bashrc`` file.
 
 Now run the following commands to install anaconda and fermipy.  This will take about 5-10 minutes.
 
