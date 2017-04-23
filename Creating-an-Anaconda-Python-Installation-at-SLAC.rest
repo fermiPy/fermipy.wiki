@@ -108,3 +108,15 @@ When you are finished be sure to close your ssh tunnel.  Note that closing the S
     $ disown $!
 
 Be sure to make note of the hostname of the machine where you left the notebook server running as you will need to know this to restart the SSH tunnel.
+
+Running Fermipy Notebook Tutorials
+----------------------------------
+
+Fermipy comes with a set of jupyter notebook tutorials.  To run these at SLAC clone the fermipy-extra repo and then launch a jupyter notebook server in the same directory:
+
+.. code-block:: bash
+
+    $ git clone https://github.com/fermiPy/fermipy-extra.git
+    $ jupyter notebook --port=8888 --no-browser &
+
+After connecting to the notebook server using the instructions above navigate to the notebooks directory inside the fermipy-extra repo.  Click on any of the notebooks in that directory to begin.
