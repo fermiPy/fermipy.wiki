@@ -120,3 +120,70 @@ Fermipy comes with a set of jupyter notebook tutorials.  To run these at SLAC cl
     $ jupyter notebook --port=8888 --no-browser &
 
 After connecting to the notebook server using the instructions above navigate to the notebooks directory inside the fermipy-extra repo.  Click on any of the notebooks in that directory to begin.
+
+Using the QuickAnalysis Script
+------------------------------
+
+fermipy-quick-analysis is a script for running a very simple analysis of an ROI:
+
+* fitting all source parameters
+* generating an SED and localizing a source
+* generating TS and residual maps
+* generating standard diagnostic plots
+
+First download the script:
+
+.. code-block:: bash
+
+    $ curl -OL https://raw.githubusercontent.com/fermiPy/fermipy/master/fermipy/scripts/quickanalysis.py
+
+Now copy the following into a YAML file called ``base_config.yaml``:
+
+.. code-block:: yaml
+
+   data:
+       evfile: /u/gl/mdwood/ki20/mdwood/fermi/data/P8_SOURCE_V6_HE/P8_SOURCE_V6_239557414_476239414_z100_r180_ft1.lst
+       ltcube: /nfs/slac/g/ki/ki20/cta/mdwood/fermi/data/P8_SOURCE_V6_HE/P8_SOURCE_V6_239557414_476239414_z100_r180_gti_ft1_gtltcube_z100.fits
+       scfile: /nfs/slac/g/ki/ki20/cta/mdwood/fermi/data/P8_P302_BASE/P8_P302_SOURCE_239557414_476239414_ft2.fits
+
+   selection:
+       logemin : 3.0
+       logemax : 5.5
+       tmin : 239557414
+       tmax : 476239414
+
+Now execute the script with the path to the new configuration file and the name of the source that you would like to analyze:
+
+.. code-block:: bash
+
+    $ python quickanalysis.py mkn501/config.yaml --config=base_config.yaml --target=mkn501
+
+You can also choose to analyze an arbitrary region of the sky with the ``ra`` and ``dec`` parameters:
+
+.. code-block:: bash
+
+    $ python quickanalysis.py ra_70.0_dec_30.0/config.yaml --config=base_config.yaml --ra=70.0 --dec=30.0
+
+Alternatively you can analyze a new source by adding it to the model in ``base_config.yaml``:
+
+.. code-block:: yaml
+
+   data:
+       evfile: /u/gl/mdwood/ki20/mdwood/fermi/data/P8_SOURCE_V6_HE/P8_SOURCE_V6_239557414_476239414_z100_r180_ft1.lst
+       ltcube: /nfs/slac/g/ki/ki20/cta/mdwood/fermi/data/P8_SOURCE_V6_HE/P8_SOURCE_V6_239557414_476239414_z100_r180_gti_ft1_gtltcube_z100.fits
+       scfile: /nfs/slac/g/ki/ki20/cta/mdwood/fermi/data/P8_P302_BASE/P8_P302_SOURCE_239557414_476239414_ft2.fits
+
+   selection:
+       logemin : 3.0
+       logemax : 5.5
+       tmin : 239557414
+       tmax : 476239414
+
+   model:
+       sources:
+          - {name : 'mynewsource', ra : 70.0, dec : 30.0 }
+
+.. code-block:: bash
+
+    $ python quickanalysis.py mynewsource/config.yaml --config=base_config.yaml --target=mynewsource
+
