@@ -26,7 +26,7 @@ Once anaconda is installed you will initialize your python and ST environment by
    $ source slacsetup.sh
    $ slacsetup
 
-For convenience you can also copy this function into your ``.bashrc`` file so that it will automatically be available when you launch a new shell session.  By default the function will setup your environment to point to a recent version of the STs and the installation of python in CONDABASE.  The slacsetup function takes two optional arguments which can be used to override the ST version or python installation path.
+For convenience you can also copy this function into your ``.bashrc`` file so that it will automatically be available when you launch a new shell session.  By default the function will setup your environment to point to a recent version of the STs and the installation of python in CONDABASE.  If CONDABASE is not defined then it will use the installation of python that is packaged with a given release of the STs.  The slacsetup function takes two optional arguments which can be used to override the ST version or python installation path.
 
 .. code-block:: bash
 
